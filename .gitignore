@@ -1,0 +1,17 @@
+/QM9_Densities/
+/density_deltas/
+/trained_models/
+/data_splits/atomization.csv
+/.idea
+/gaussian_positions/
+/models/electra_hotpp/electra_multicov.py
+/models/vonmises.py
+/paper_plots/
+/.wandbignore
+/src.egg-info/
+/data_splits/datasplits_cubic.json
+/data_splits/datasplits_ECD.json
+/data_splits/datasplits_ECD_test.json
+/data_splits/datasplits_nmc.json
+config_crystal_nmc.yaml
+config_crystal.yaml

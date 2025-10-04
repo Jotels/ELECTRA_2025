@@ -1,0 +1,96 @@
+project_name: ELECTRA
+eq_check: False
+wandb: False
+
+save_memory: False
+electra_type: normal
+max_time: '13:12:00:00'
+max_epochs: 1000
+
+pbc: False
+wrap: False
+MD: False
+MD_Data: False
+
+use_individual_heads: True
+inference_cutoff: 2
+use_links: True
+use_rel_pos: True
+activation_type: silu
+plot_gaus_pos: True
+
+remove_vector_components: False
+negative_contributions: True
+prune: False
+use_pos_disp_functions: True
+
+
+miaonet: miaomiao
+max_out_heads: [2,2,2]
+head_activate_list: ['silu', 'silu', 'silu']
+#hotpp params
+gaus_per_electrons: 5
+norm_blocks: 'graph'
+conv_mode: node_j
+update_edge: False
+norm_heads: ['graph', 'graph', 'graph']
+r_max: 3
+upscale_units_factor: 1.5
+upscale: False
+n_max: 3
+out_max: 3
+hotpp_cutoff: 20.0
+hotpp_nlayers: 6
+hotpp_outdim: 150
+master_units: 150
+embed_type: aufbau
+precision: float
+
+loss_type: "normal"
+loss_coef: 100
+huber_loss_threshold: 0.1
+reduce_weight_by: 4
+relu: False
+
+seed: 505
+n_train_points: 10000
+n_split_points: 100000
+n_split_points_single: 100000
+train_sample_all: True
+data_split: "test"
+max_grid_points: 100000
+
+hpc: False
+
+# FOLDERS
+override_base_path: False
+local_base_path:
+qm9_dens_path: QM9_Densities/Full
+data_split_path: data_splits/
+
+pred_dens_path_val: pred_dens/validation/
+density_delta_path_val: density_deltas/validation
+pred_dens_path_test: pred_dens/test/
+density_delta_path_test: density_deltas/test
+gaus_pos_path_val: gaussian_positions/validation/
+gaus_pos_path_test: gaussian_positions/test/
+
+model_dir: trained_models
+
+load_model: False
+load_model_path: Null
+
+# TRAINING
+optimizer: adamw
+initial_lr: 0.0001
+final_lr: 0.0001
+n_warmups: 0
+clip_grad: False
+gradient_clip_value: 1.0
+weight_decay: 0.0000
+lr_dec_every: 15
+lr_gamma: 0.9
+eval_every: 1
+construct_test_cd: False
+construct_val_cd: False
+save_model: False
