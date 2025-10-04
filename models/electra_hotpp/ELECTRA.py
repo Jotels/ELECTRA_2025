@@ -107,12 +107,6 @@ class ELECTRA(L.LightningModule, IOMixIn):
         )
 
         self.precision = torch.float32
-        if self.config["crystal"]:
-            self.image_network = nn.Sequential(
-                nn.Linear(4 * self.units, self.units * 3),
-                nn.Mish(),
-                nn.Linear(self.units * 3, 27*self.units),
-            )
 
 
     def forward(self,
@@ -381,23 +375,6 @@ class ELECTRA(L.LightningModule, IOMixIn):
             mol_volume=mol_volume,
         )
         np_err = np.round(100 * dens_error.detach().cpu().numpy(), 3)
-        if self.config['crystal']:
-            cell = qm9_mol.get_cell()
-            cell_t = torch.tensor(cell, dtype=torch.float, device=self.device)  # shape (3,3)
-            tol = 1e-8
-            diag = torch.diag(torch.diagonal(cell_t))
-            offdiag = (cell_t - diag).abs().max()
-            is_ortho = offdiag < tol
-            if self.config['hpc']:
-                if is_ortho:
-                    wandb.log({"Orthogonal error %": np_err})
-                else:
-                    wandb.log({"Non-orthogonal error %": np_err})
-            else:
-                if is_ortho:
-                    print("Orthogonal error %: ", np_err)
-                else:
-                    print("Non-orthogonal error %: ", np_err)
 
         self.log("Train Density Err %",
                  np.round(100 * dens_error.detach().cpu().numpy(), 3),
@@ -516,17 +493,10 @@ class ELECTRA(L.LightningModule, IOMixIn):
                 id_no_ending = id.split(".")[0]
                 filename = f'{self.pred_dens_path_val}{id_no_ending}_{qm9_mol.get_chemical_formula()}_val_{batch_idx}.CHGCAR'
                 name_iter_str = f'{id_no_ending}_{qm9_mol.get_chemical_formula()}_val_{batch_idx}'
-                if self.config["crystal"]:
-                    type = "crystal"
-                    cd_to_chgcar_mat(original_file=qm9_path,
-                                     atoms=qm9_mol,
-                                     cd=density.detach().cpu().numpy(),
-                                     filename=filename)
-                else:
-                    type = "mol"
-                    cd_to_chgcar_mol(atoms=qm9_mol,
-                                 cd=density.detach().cpu().numpy(),
-                                 filename=filename)
+                type = "mol"
+                cd_to_chgcar_mol(atoms=qm9_mol,
+                             cd=density.detach().cpu().numpy(),
+                             filename=filename)
 
                 create_chg_delta(
                     pred_dens_file=filename,
@@ -542,10 +512,8 @@ class ELECTRA(L.LightningModule, IOMixIn):
                     origin_atoms = qm9_mol.get_chemical_symbols()
                     origin_atoms = np.repeat(origin_atoms, result['n_multiples'].detach().cpu().numpy())
                     pos_id = str(qm9_mol.positions[0])
-                    if self.config['crystal']:
-                        file_id = f"{self.gaus_pos_path_val}{id_no_ending}_iter_{self.val_iter}_{qm9_mol.get_chemical_formula()}_ERR_{np_err}.html"
-                    else:
-                        file_id = f"{self.gaus_pos_path_val}{id_no_ending}_iter_{self.val_iter}_{qm9_mol.get_chemical_formula()}_ERR_{np_err}.html"
+
+                    file_id = f"{self.gaus_pos_path_val}{id_no_ending}_iter_{self.val_iter}_{qm9_mol.get_chemical_formula()}_ERR_{np_err}.html"
                     self.plot_gaussian_positions(atom_types=qm9_mol.get_chemical_symbols(),
                                              scal_mults=scalar_mults,
                                              weights=weights,
@@ -738,17 +706,10 @@ class ELECTRA(L.LightningModule, IOMixIn):
             qm9_path = os.path.join(self.qm9_dens_path, mol_cd_file)
             filename = f'{self.pred_dens_path_val}{mol_cd_file[-17:-11]}_{qm9_mol.get_chemical_formula()}_test_{batch_idx}.CHGCAR'
             name_iter_str = f'{mol_cd_file[-17:-11]}_{qm9_mol.get_chemical_formula()}_test_{batch_idx}'
-            if self.config["crystal"]:
-                type = "crystal"
-                cd_to_chgcar_mat(original_file=qm9_path,
-                                 atoms=qm9_mol,
-                                 cd=density.detach().cpu().numpy(),
-                                 filename=filename)
-            else:
-                type = "mol"
-                cd_to_chgcar_mol(atoms=qm9_mol,
-                                 cd=density.detach().cpu().numpy(),
-                                 filename=filename)
+            type = "mol"
+            cd_to_chgcar_mol(atoms=qm9_mol,
+                             cd=density.detach().cpu().numpy(),
+                             filename=filename)
             create_chg_delta(
                 pred_dens_file=filename,
                 true_dens_file=qm9_path,
