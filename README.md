@@ -1,5 +1,5 @@
 # ELECTRA: A Cartesian Network for 3D Charge Density Prediction with Floating Orbitals
-#### * Note this version has been anonymized for submission. The final paper will contain a true github URL which can be pulled directly.
+#### * Published as a spotlight at NeurIPS 2025.
 This repository contains the code used in training and performing experiments with the Electronic Tensor Reconstruction Algorithm.
 
 Note that the paper version of ELECTRA is trained on CUDA architecture, and thus requires a GPU to evaluate and train. 
