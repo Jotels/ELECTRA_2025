@@ -211,7 +211,6 @@ class SelfInteractionLayer(nn.Module):
                 nn.Linear(input_dim, output_dim, bias=True),
                 nn.Mish(),
                 nn.Linear(output_dim, output_dim, bias=True),
-                nn.Sigmoid(),
             ) for way in range(max_way + 1)])
 
     #@compile_with_dynamic_shapes
@@ -311,7 +310,6 @@ class MultiBodyLayer(nn.Module):
                 nn.Linear(input_dim, output_dim, bias=True),
                 nn.Mish(),
                 nn.Linear(output_dim, output_dim, bias=True),
-                nn.Sigmoid(),
             ) for _ in range(max_way + 1)])
 
         n_body_tensors = [[1] *  (max_way + 1)]
@@ -391,7 +389,6 @@ class GraphConvLayer(nn.Module):
                 nn.Linear(output_dim * 3, output_dim*2, bias=True),
                 nn.Mish(),
                 nn.Linear(output_dim*2, output_dim, bias=True),
-                nn.Sigmoid(),
             )
             for r_way in range(max_r_way + 1)
         ])
